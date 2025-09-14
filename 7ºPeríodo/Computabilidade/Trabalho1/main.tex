@@ -1,0 +1,168 @@
+\documentclass[12pt]{article}
+\usepackage[brazil]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsfonts} 
+\usepackage{color}
+
+\begin{document}
+\begin{center}
+    {\large \bf Universidade do Estado do Rio de Janeiro \\}
+    {\large \bf Instituto Politético do Rio de Janeiro}
+
+    \vspace{5 cm}
+
+    {\small \bf Felipe Carrancho da Fonseca Rocha \\}
+    {\small \bf Gustavo de Souza Curty}
+
+    \vspace{5 cm}
+
+    {\large \bf Computabilidade: Cálculo Lambda}
+
+    \vspace{6 cm}
+
+    {\small \bf Nova Friburgo 2024}
+    
+\end{center}
+
+\newpage
+
+\tableofcontents
+\newpage
+
+\section{Definição}
+
+    Cálculo lambda ($\lambda$) pode ser chamado a linguagem de programação universal mais pequena do mundo. Foi desenvolvida por Alonzo Church na década de 1930 para uso no estudo de propriedades de funções efetivamente computáveis. Foi introduzido como mecanismo para formalizar o conceito de computação efetiva.\\ 
+    O cálculo lambda serve como uma ponte entre linguagens funcionais de alto nível e suas implementavéis de baixo nível. Raízes para a apresentação do cálculo lambda como uma linguagem intermediária: uma linguagem extremamente simples, consistindo de somente algumas poucas construções sintáticas e de uma semântica simples.\\
+    Trata-se de uma linguagem expressiva, a qual é suficientemente poderosa para expressar todos os programas funcionais e, por conseguinte, todas as funções computáveis. Isto significa que, se uma boa implementação do cálculo lambda é disponível, pode-se implementar qualquer linguagem funcional através da implementação de um compilador desta para o cálculo lambda.
+
+
+\section{O que é uma função efetivamente computável?}
+    Funções computáveis são exatamente as funções que podem ser calculadas usando um dispositivo mecânico de cálculo dado uma quantidade ilimitada de espaço de armazenamento e de tempo de execução. De maneira equivalente, a mesma tese define que qualquer função que possui um algoritmo é computável. 
+    
+\section{Fundamentos Teóricos}
+    Cálculo $\lambda$ é universal no sentido de que qualquer função computável pode ser expressado e avaliado com seu formalismo e é o equivalente da máquina do Turning. Contudo cálculo $\lambda$ enfatiza o uso de regras de transformações e não se importa com a máquina que implementa as suas funções. 
+
+\subsection{Sintaxe}
+    Uma abstração lambda é um tipo de expressão que denota uma função:
+    \begin{center}
+        {($\lambda$x. + x 1)  }
+    \end{center}
+    O $\lambda$ determina que existe uma função, e é imediatamente seguido por uma variável, denominada parâmetro formal da função. No exemplo acima, a função de x incrementa x de 1.\\ Um termo lambda (expressão lambda) pode ser definida recursivamente das seguintes maneiras:
+    
+    \begin{center}
+        {($<$nome$>$$|$$<$função$>$$|$$<$aplicação$>$)  (Expressão: variável a, b, c) \\
+        ($\lambda$x.$<$expressão$>$) (Abstração $\lambda$) \\
+        ($<$expressão$>$$<$expressão$>$) (aplicação de função)}
+    \end{center}
+
+    Uma expressão lambda pode estar envolto de parênteses para dar mais clareza e evitar ambiguidade. Por exemplo, T é um termo lambda, (T) é equivalente à T. As únicas palavras chaves usadas na linguagem são $\lambda$ e o ponto final (.).\\
+    Para evitar desordem com parênteses, adotamos a convenção que a aplicação é associada a partir da esquerda, isso é, o termo lambda:
+
+    \begin{center}
+        {T1T2T3T4...Tn\\
+        ((((T1T2) T3) T4) ... Tn)}
+    \end{center}
+
+    Com essa definição um único identificador é um termo $\lambda$. Um exemplo simples de uma função:
+
+    \begin{center}
+        {$\lambda$x. x}
+    \end{center}
+
+    O nome após o $\lambda$ é o identificador do argumento da função. A expressão após o ponto é chamado corpo da definição da função.
+
+    \begin{center}
+        {($\lambda$x. x) y}
+    \end{center}
+
+    Nesse caso, a expressão acima indica que todas ocorrências de x serão substituídas com y no lado direito.
+
+\subsection{A Semântica Operacional do Cálculo Lambda}
+    Sua semântica  descreve o significado das expressões em termos de transformações passo a passo. Existem várias formas de semântica operacional para o Cálculo Lambda, o qual veremos abaixo.
+
+ \subsubsection{Redução-$\beta$}
+    Uma expressão na qual não é possível aplicar uma redução $\beta$ está na forma normal.
+    
+    \begin{center}
+        {($\lambda$f. f 3) ($\lambda$x. + x 1)    \\ 
+         ($\lambda$x. + x 1) 3  \\
+        + 3 1\\
+        4 }
+    \end{center}
+    A aplicação de um argumento à uma abstração lambda implica na substituição das ocorrências das variáveis correspondentes ao argumento:
+
+\subsubsection{Conversão-$\alpha$}
+    Considere as duas abstrações lambda:
+    
+    \begin{center}
+        {($\lambda$x. + x 1) ($\lambda$y. + y 1) }
+    \end{center}
+    
+    Claramente as duas abstrações acima são equivalentes e uma conversão-$\alpha$ nos permite mudar o nome do parâmetro formal de uma abstração lambda.\\
+    Então:
+    
+   \begin{center}
+        {($\lambda$x. + x 1) $\leftrightarrow$ ($\lambda$y. + y 1) }
+    \end{center}
+
+\subsubsection{Conversão-$\eta$}
+    Considere as duas expressões: 
+    
+    \begin{center}
+        {($\lambda$x. + 1 x) (+ 1) }
+    \end{center}
+    
+    Ambas tem o mesmo comportamento quando aplicadas à argumento: adicionam 1 ao argumento. Uma $\eta$-redução é uma regra expressando tal equivalência:
+    
+   \begin{center}
+        {($\lambda$x. + 1 x) $\leftrightarrow$ (+ 1)}
+    \end{center}
+
+\section{Escopo}
+    O escopo de uma variável é o contexto no qual a variável pode ser usada. Em uma expressão $\lambda$x.M tudo após o ponto(.) até o fim da, no caso M, é o escopo da variável x.
+    
+    \begin{center}
+        {($\lambda$a $\lambda$b $\lambda$c.a(abc)) ($\lambda$a $\lambda$b.ab) \\ 
+        Nesse exemplo, o escopo da variável a é \\
+        ($\lambda$a [\textcolor{red}{$\lambda$b $\lambda$c.a(abc))}] ($\lambda$a $\lambda$b.ab)\\
+        O escopo da variável b é \\
+        ($\lambda$a $\lambda$b [\textcolor{red}{$\lambda$c.a(abc))}] ($\lambda$a $\lambda$b.ab)\\
+        O escopo da variável c é \\
+        ($\lambda$a $\lambda$b $\lambda$c.[\textcolor{red}{a(abc))}] ($\lambda$a $\lambda$b.ab)}
+        
+    \end{center}
+
+    \section{Análise de Expressões Lambda}
+    
+    \begin{center}
+        {A expressão Lambda se estende para a direita  \\ 
+        $\lambda$ f. x y $\equiv$  $\lambda$f.(x y)  \\
+        A aplicação é associativa à esquerda   \\ 
+        x y z  $\equiv$ (x y) z   \\
+        Múltiplos lambdas podem ser omitidos  \\ 
+        $\lambda$ f g. x $\equiv$  $\lambda$ f . $\lambda$ g. x }
+        
+    \end{center}
+
+\section{Variáveis Livres e Ligadas}
+    Uma variável livre é uma variável que não está ligada a uma abstração $\lambda$. O conjunto de variáveis livres de uma expressão M é representado por FV(M), que é definido como:
+
+    \begin{center}
+        {FV(x) = $\{$  x $\}$   \\ 
+        FV(M N)    =    FV(M) $\bigcup$ FV(N)  \\
+        FV($\lambda$x . M)    =    FV(M) - \{  x \} }
+        
+    \end{center}
+
+\section{Conclusão}
+    A conclusão deste relatório ressalta a importância e a amplitude do cálculo lambda. Este estudo abrange desde os fundamentos teóricos até a aplicação prática dessa linguagem, destacando sua capacidade de expressar funções computáveis de forma concisa e elegante. A simplicidade da sintaxe lambda e sua poderosa expressividade fazem do cálculo lambda uma ferramenta fundamental para entender a computabilidade e para o desenvolvimento de linguagens de programação funcionais. A compreensão dos conceitos apresentados neste relatório é essencial para profissionais e estudantes interessados em programação funcional, teoria da computação e linguagens de programação em geral.
+
+\section{Referência}
+    \begin{itemize}
+        \item[-] https://www.inf.ufsc.br/~j.barreto/PF/CalLambda.htm
+        \item[-] https://wp.ufpel.edu.br/fernandosimoes/files/2012/06/Simbolos-matematicos.pdf
+        \item[-] https://docs.google.com/document/d/1PwzOr2KOB1QxzSQd5akwvOSnHPtznIp7goC9OtRz3wU/edit?usp=sharing
+        \item[-] https://www.facom.ufu.br/~madriana/PF/LambdaCal.pdf
+    \end{itemize}
+
+\end{document}
